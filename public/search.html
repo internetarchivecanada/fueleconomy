@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Power Search — FuelEconomy.gov, Rebuilt</title>
+<meta name="description" content="Look up and compare the gas mileage of cars and trucks from model years 1984 to 2027, from the Wayback Machine’s copy of FuelEconomy.gov.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="search" data-root="">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap strip">A Wayback Machine Labs experiment: an independent archive copy, not the official U.S. government website.</div>
+<header class="mast"><div class="wrap">
+<a class="brand" href="index.html"><b>FuelEconomy.gov, Rebuilt</b><span>fuel economy information, saved by the Wayback Machine</span></a>
+<a class="ia" href="https://archive.org/"><img src="assets/internet-archive.png" alt="Internet Archive" width="46" height="46"></a>
+</div></header>
+<nav class="bar" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="find.html">Find a Car</a></li><li><a href="compare.html">Compare</a></li><li><a href="search.html" aria-current=page>Power Search</a></li><li><a href="best.html">Best &amp; Worst</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="mympg.html">My MPG</a></li><li><a href="tips.html">Gas Mileage Tips</a></li><li><a href="electric.html">Hybrids &amp; Electrics</a></li><li><a href="guides.html">Guides</a></li><li><a href="about.html">About</a></li></ul></nav>
+<main id="main" class="wrap">
+<h1>Power Search</h1>
+<form id="search"><div class="form">
+<div><label for="q">Words in make or model</label><input id="q" name="q" type="search"></div>
+<div><label for="from">From year</label><select id="from" name="from"></select></div><div><label for="to">To year</label><select id="to" name="to"></select></div>
+<div><label for="make">Make</label><select id="make" name="make"></select></div><div><label for="vclass">Vehicle class</label><select id="vclass" name="vclass"></select></div>
+<div><label for="type">Type</label><select id="type" name="type"><option value="">Any type</option><option value="gas">Gasoline only</option><option value="Hybrid">Hybrid</option><option value="Plug-in Hybrid">Plug-in hybrid</option><option value="EV">All-electric</option><option value="Diesel">Diesel</option><option value="FCV">Fuel cell</option><option value="FFV">Flex fuel (E85)</option><option value="CNG">Natural gas</option></select></div>
+<div><label for="drive">Drive</label><select id="drive" name="drive"><option value="">Any drive</option><option value="Front">Front-wheel</option><option value="Rear">Rear-wheel</option><option value="All">All-wheel</option><option value="4-Wheel">4-wheel</option></select></div>
+<div><label for="min">At least (combined MPG)</label><input id="min" name="min" type="number" min="0"></div>
+<div><label for="sort">Sort by</label><select id="sort" name="sort"><option value="mpg">Highest MPG</option><option value="cost">Lowest fuel cost</option><option value="new">Newest</option><option value="name">Name</option></select></div>
+<div><button type="submit">Search</button></div></div></form><noscript><p class="notice">This tool needs JavaScript. You can still browse <a href="find.html#years">every model year</a>.</p></noscript>
+<div id="settings"></div><div id="results" aria-live="polite"></div>
+</main>
+<footer class="foot">
+<p>A Wayback Machine Labs experiment, Internet Archive. Not an official publication of the U.S. Department of Energy, the U.S. Environmental Protection Agency or the U.S. government.</p>
+<p>Feedback? <a href="mailto:info@archive.org?subject=FuelEconomy.gov%2C%20Rebuilt">Email us</a></p>
+<p>Last updated <time datetime="2026-12-28T14:12-08:00">December 28, 2026, 2:12 PM PST</time></p>
+</footer>
+</body>
+</html>

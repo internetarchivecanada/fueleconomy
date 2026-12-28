@@ -1,0 +1,520 @@
+{
+ "driving": {
+  "title": "Driving More Efficiently",
+  "page": "driveHabits.shtml",
+  "stamp": "20261201",
+  "blocks": [
+   [
+    "h",
+    "Drive Sensibly"
+   ],
+   [
+    "p",
+    "Aggressive driving (speeding, rapid acceleration and braking) wastes gas. It can lower your gas mileage by roughly 15% to 30% at highway speeds and 10% to 40% in stop-and-go traffic."
+   ],
+   [
+    "p",
+    "Driver feedback devices can help you drive more efficiently. A recent study suggests that they can help the average driver improve fuel economy by about 3% and that those using them to save fuel can improve gas mileage by about 10%."
+   ],
+   [
+    "p",
+    "Sensible driving is also safer for you and others, so you may save more than gas money."
+   ],
+   [
+    "h",
+    "Observe the Speed Limit"
+   ],
+   [
+    "p",
+    "While each vehicle reaches its optimal fuel economy at a different speed (or range of speeds), gas mileage usually decreases rapidly at speeds above 50 mph."
+   ],
+   [
+    "p",
+    "You can assume that each 5 mph you drive over 50 mph is like paying an additional $0.28 per gallon for gas."
+   ],
+   [
+    "p",
+    "Observing the speed limit is also safer."
+   ],
+   [
+    "h",
+    "Avoid Hauling Cargo on Your Roof"
+   ],
+   [
+    "p",
+    "Hauling cargo on your roof increases aerodynamic drag (wind resistance) and lowers fuel economy."
+   ],
+   [
+    "p",
+    "A large, blunt roof-top cargo box, for example, can reduce fuel economy by around 2% to 8% in city driving, 6% to 17% on the highway, and 10% to 25% at Interstate speeds (65 mph to 75 mph)."
+   ],
+   [
+    "p",
+    "Rear-mount cargo boxes or trays reduce fuel economy by much less—only 1% or 2% in city driving and 1% to 5% on the highway."
+   ],
+   [
+    "p",
+    "If you need to use an external cargo container, removing it when it's not in use will save fuel and money."
+   ],
+   [
+    "h",
+    "Remove Excess Weight"
+   ],
+   [
+    "p",
+    "Avoid keeping unnecessary items in your vehicle, especially heavy ones. An extra 100 pounds in your vehicle could reduce your MPG by about 1%. The reduction is based on the percentage of extra weight relative to the vehicle's weight and affects smaller vehicles more than larger ones."
+   ],
+   [
+    "h",
+    "Avoid Excessive Idling"
+   ],
+   [
+    "p",
+    "Idling can use a quarter to a half gallon of fuel per hour, depending on engine size and air conditioner (AC) use. Turn off your engine when your vehicle is parked. It only takes about 10 seconds worth of fuel to restart your vehicle. Learn more..."
+   ],
+   [
+    "p",
+    "Turning your engine off when your vehicle is parked can save you money. Here are some tips to help you maximize your savings."
+   ],
+   [
+    "h",
+    "Best Practices"
+   ],
+   [
+    "li",
+    "Limit engine starts to about 10 times per day on average—unless your vehicle is equipped with a start-stop system. Occasionally exceeding this limit should not cause excessive starter wear."
+   ],
+   [
+    "li",
+    "Assuming 10 starts a day aren't exceeded, any shutdown longer than 1 minute will save money."
+   ],
+   [
+    "li",
+    "Limit electric accessory use during shutdown, particularly during longer shutdown periods."
+   ],
+   [
+    "li",
+    "Drive at least 5 miles between start cycles to fully recharge the battery."
+   ],
+   [
+    "p",
+    "If you'd like to promote idle reduction in your area, the Clean Cities and Communities IdleBox Toolkit can help you get started."
+   ],
+   [
+    "h",
+    "Use Cruise Control"
+   ],
+   [
+    "p",
+    "Using cruise control on the highway helps you maintain a constant speed and, in most cases, will save gas."
+   ],
+   [
+    "li",
+    "Oak Ridge National Laboratory. 2017. Sensible driving saves more gas than drivers think."
+   ],
+   [
+    "li",
+    "Institute of Transportation Studies, University of California, Davis. ECODRIVE I-80: A Large Sample Fuel Economy Feedback Field Test (ITS-RR-13-15)."
+   ],
+   [
+    "li",
+    "Argonne National Laboratory. 2015. Stop and Restart Effects on Modern Vehicle Starting System Components – Longevity and Economic Factors."
+   ]
+  ]
+ },
+ "maintain": {
+  "title": "Keeping Your Vehicle in Shape",
+  "page": "maintain.shtml",
+  "stamp": "20261201",
+  "blocks": [
+   [
+    "h",
+    "Address Engine Issues Promptly"
+   ],
+   [
+    "p",
+    "The check engine light, or malfunction indicator lamp, on your dash board indicates that something is wrong with your engine. Modern vehicles are so advanced that they may seem to drive normally even when a repair is needed, which sometimes leads drivers to ignore the indicator."
+   ],
+   [
+    "p",
+    "It could be something as minor as a loose gas cap, but it could also be a more serious issue that could reduce your fuel economy, increase emissions, and/or lead to costly repairs later."
+   ],
+   [
+    "p",
+    "So, when the check engine light comes on, have your vehicle inspected by a mechanic. It could save you fuel and money down the road."
+   ],
+   [
+    "h",
+    "Keep Tires Properly Inflated"
+   ],
+   [
+    "p",
+    "You can improve your gas mileage by 0.6% on average—up to 3% in some cases—by keeping your tires inflated to the proper pressure. Under-inflated tires can lower gas mileage by about 0.2% for every 1 psi drop in the average pressure of all tires. Properly inflated tires are safer and last longer."
+   ],
+   [
+    "p",
+    "The proper tire pressure for your vehicle is usually found on a sticker in the driver's side door jamb or the glove box and in your owner's manual. Do not use the maximum pressure printed on the tire's sidewall."
+   ],
+   [
+    "h",
+    "Use the Recommended Grade of Motor Oil"
+   ],
+   [
+    "p",
+    "You can improve your gas mileage by 1%–2% by using the manufacturer's recommended grade of motor oil. For example, using 10W-30 motor oil in an engine designed to use 5W-30 can lower your gas mileage by 1%–2%. Using 5W-30 in an engine designed for 5W-20 can lower your gas mileage by 1%–1.5%. Also, look for motor oil that says \"Energy Conserving\" on the API performance symbol to be sure it contains friction-reducing additives."
+   ],
+   [
+    "h",
+    "Replacing a Clogged Air Filter on Modern Cars Improves Performance but Not MPG"
+   ],
+   [
+    "p",
+    "Replacing a clogged air filter on vehicles with fuel-injected, computer-controlled gasoline engines—such as those manufactured from the early 1980s to the present—or diesel engines does not improve fuel economy, but it can improve acceleration."
+   ],
+   [
+    "p",
+    "Replacing a clogged air filter on an older vehicle with a carbureted engine can improve both fuel economy and acceleration by a few percent under normal replacement conditions."
+   ]
+  ]
+ },
+ "planning": {
+  "title": "Planning and Combining Trips",
+  "page": "planning.shtml",
+  "stamp": "20261201",
+  "blocks": [
+   [
+    "p",
+    "Combining errands into one trip saves you time and money. Your fuel economy is worse when your engine is cold than when it is warmed up. So, several short trips taken from a cold start can use twice as much fuel as a longer, multipurpose trip covering the same distance."
+   ],
+   [
+    "p",
+    "Trip planning can reduce the amount of time you drive with a cold engine. It can also reduce the distance you travel."
+   ],
+   [
+    "h",
+    "Commuting"
+   ],
+   [
+    "p",
+    "Stagger your work hours to avoid peak rush hours."
+   ],
+   [
+    "p",
+    "Drive your most fuel-efficient vehicle."
+   ],
+   [
+    "p",
+    "Consider telecommuting (working from home) if your employer permits it."
+   ],
+   [
+    "p",
+    "Take advantage of carpools and ride-share programs. You can cut your weekly fuel costs in half and save wear on your car if you take turns driving with others. Many urban areas allow vehicles with multiple passengers to use High Occupancy Vehicle (HOV) lanes. HOV lanes are typically less congested, further improving your fuel economy."
+   ],
+   [
+    "p",
+    "Consider using public transit if it is available and convenient for you. The American Public Transit Transportation Association has links to information about public transportation in your state."
+   ]
+  ]
+ },
+ "hot": {
+  "title": "Fuel Economy in Hot Weather",
+  "page": "hotweather.shtml",
+  "stamp": "20261201",
+  "blocks": [
+   [
+    "p",
+    "Hot weather can actually increase your fuel economy. Your engine warms up to an efficient temperature faster; summer grades of gasoline can have slightly more energy; and warm air causes less aerodynamic drag than cold air."
+   ],
+   [
+    "p",
+    "However, keeping passengers comfortable in hot weather by rolling down the windows or using the air conditioning (AC) can reduce fuel economy."
+   ],
+   [
+    "p",
+    "Running your car's air conditioning is the main contributor to reduced fuel economy in hot weather. Its effect depends on a number of factors, such as the outside temperature, humidity, and intensity of the sun. Under very hot conditions, AC use can reduce a conventional vehicle's fuel economy by more than 25%, particularly on short trips. The AC's effect on hybrids, plug-in hybrids, and electric vehicles (EVs) can be even larger on a percentage basis."
+   ],
+   [
+    "p",
+    "Driving with your windows down can also reduce fuel economy. Open windows increase aerodynamic drag (wind resistance), making your vehicle use more energy to push through the air. This effect is quite small at low speeds but increases at highway speeds."
+   ],
+   [
+    "h",
+    "What can I do to improve my fuel economy in hot weather?"
+   ],
+   [
+    "li",
+    "Roll the windows down at lower speeds; use the AC at highway speeds."
+   ],
+   [
+    "li",
+    "Don't use the AC more than needed or set the temperature lower than needed."
+   ],
+   [
+    "li",
+    "Park in the shade or use a sunshade so that the cabin doesn't get as hot."
+   ],
+   [
+    "li",
+    "Drive with the windows open for a short time before using the AC. Letting hot air out of the cabin first will put less demand on the AC and help your vehicle cool faster."
+   ],
+   [
+    "li",
+    "Don't idle with the AC running before driving. Turn the AC on after you begin to drive or after airing out the cabin briefly. Most AC systems will cool the vehicle faster while driving."
+   ],
+   [
+    "li",
+    "Read your owner's manual. Most manuals explain how the AC system controls work and how to best use and maintain the AC system."
+   ],
+   [
+    "li",
+    "For plug-in hybrids and electric vehicles, pre-cooling the cabin while plugged into the charger can extend your vehicle's range. Also, using a warmer temperature setting for the AC will use less battery power."
+   ]
+  ]
+ },
+ "cold": {
+  "title": "Fuel Economy in Cold Weather",
+  "page": "coldweather.shtml",
+  "stamp": "20261201",
+  "blocks": [
+   [
+    "p",
+    "Cold weather and winter driving conditions can reduce your fuel economy significantly."
+   ],
+   [
+    "p",
+    "Fuel economy tests show that, in city driving, a conventional gasoline car's gas mileage is roughly 15% lower at 20°F than it would be at 77°F. It can drop as much as 24% for short (3- to 4-mile) trips."
+   ],
+   [
+    "p",
+    "The effect on hybrids is typically greater. Their fuel economy can drop about 30% to 34% under these conditions."
+   ],
+   [
+    "p",
+    "For electric vehicles (EVs), fuel economy can drop roughly 39% in mixed city and highway driving, and range can drop by 41%. About two-thirds of the extra energy consumed is used to heat the cabin."
+   ],
+   [
+    "p",
+    "Cold weather effects can vary by vehicle model. However, expect conventional gasoline vehicles to suffer a 10% to 20% fuel economy loss in city driving and a 15% to 33% loss on short trips."
+   ],
+   [
+    "p",
+    "For hybrids, fuel economy typically decreases by 20% to 40% in city driving and 25% to 45% on short trips."
+   ],
+   [
+    "p",
+    "When the cabin heater is not used, EV fuel economy is 8% lower at 20°F than at 75°F. Driving range is about 12% lower."
+   ],
+   [
+    "h",
+    "Why is winter fuel economy lower?"
+   ],
+   [
+    "p",
+    "Cold weather affects your vehicle in more ways than you might expect:"
+   ],
+   [
+    "li",
+    "Engine and transmission friction increases in cold temperatures due to cold engine oil and other drive-line fluids."
+   ],
+   [
+    "li",
+    "It takes longer for your engine to reach its most fuel-efficient temperature. This affects shorter trips more, since your car spends more of your trip at less-than-optimal temperatures."
+   ],
+   [
+    "li",
+    "Heated seats, window defrosters, and heater fans use additional power."
+   ],
+   [
+    "li",
+    "Warming up your vehicle before you start your trip lowers your fuel economy—idling gets 0 miles per gallon."
+   ],
+   [
+    "li",
+    "Colder air is denser, increasing aerodynamic drag on your vehicle, especially at highway speeds."
+   ],
+   [
+    "li",
+    "Tire pressure decreases in colder temperatures, increasing rolling resistance."
+   ],
+   [
+    "li",
+    "Winter grades of gasoline can have slightly less energy per gallon than summer blends."
+   ],
+   [
+    "li",
+    "Battery performance decreases in cold weather, making it harder for your alternator to keep your battery charged. This also affects the performance of the regenerative braking system on hybrids, plug-in hybrids, and electric vehicles."
+   ],
+   [
+    "p",
+    "In severe winter weather, your mpg can drop even further."
+   ],
+   [
+    "li",
+    "Icy or snow-covered roads decrease your tires' grip on the road, wasting energy."
+   ],
+   [
+    "li",
+    "Safe driving speeds on slick roads can be much lower than normal, further reducing fuel economy, especially at speeds below 30 to 40 mph."
+   ],
+   [
+    "li",
+    "Using four-wheel drive uses more fuel."
+   ],
+   [
+    "h",
+    "What can I do to improve my fuel economy in cold weather?"
+   ],
+   [
+    "p",
+    "You may not be able to completely mitigate cold weather's effect on your fuel economy, but you can do some simple things to help your gas mileage:"
+   ],
+   [
+    "li",
+    "Park your car in a warmer place, such as your garage, to increase the initial temperature of your engine and cabin."
+   ],
+   [
+    "li",
+    "Combine trips when possible so that you drive less often with a cold engine."
+   ],
+   [
+    "li",
+    "Minimize idling your car to warm it up. Most manufacturers recommend driving off gently after about 30 seconds. The engine will warm up faster being driven, which will allow the heat to turn on sooner, decrease your fuel costs, and reduce emissions."
+   ],
+   [
+    "li",
+    "Don't use seat warmers or defrosters more than necessary."
+   ],
+   [
+    "li",
+    "Check your tire pressure regularly."
+   ],
+   [
+    "li",
+    "Use the type of oil recommended by your manufacturer for cold weather driving."
+   ],
+   [
+    "li",
+    "Remove accessories that increase wind resistance, like roof racks, when not in use."
+   ],
+   [
+    "li",
+    "If you drive a plug-in hybrid or electric vehicle, preheating the cabin while plugged into the charger can extend your vehicle's range."
+   ],
+   [
+    "li",
+    "If you drive a plug-in hybrid or electric vehicle, using the seat warmers instead of the cabin heater can save energy and extend range."
+   ],
+   [
+    "p",
+    "Estimates of the effect of cold temperatures on conventional and hybrid vehicle fuel economy are based on an analysis by Oak Ridge National Laboratory. The original analysis compared EPA Federal Test Procedure results for model year 2003 to 2006 vehicles (600 conventional and 14 hybrids) under \"normal\" temperatures (around 77°F) to the results under cold-weather conditions (20°F). This has been updated using model year 2019 data for 59 gasoline vehicles and 32 hybrids."
+   ],
+   [
+    "p",
+    "Estimates for EVs are based on a 2019 study by AAA ( AAA Electric Vehicle Range Testing)."
+   ]
+  ]
+ },
+ "factors": {
+  "title": "Many Factors Affect Fuel Economy",
+  "page": "factors.shtml",
+  "stamp": "20261201",
+  "blocks": [
+   [
+    "h",
+    "How You Drive"
+   ],
+   [
+    "p",
+    "Aggressive driving (speeding, rapid acceleration and braking) can lower your gas mileage by roughly 15% to 30% at highway speeds and 10% to 40% in stop-and-go traffic."
+   ],
+   [
+    "p",
+    "Excessive idling decreases MPG. The EPA city test includes idling, but more idling will lower MPG."
+   ],
+   [
+    "p",
+    "Driving at higher speeds increases aerodynamic drag (wind resistance), reducing fuel economy. The new EPA tests account for aerodynamic drag up to highway speeds of 80 mph, but some drivers exceed this speed."
+   ],
+   [
+    "p",
+    "Cold weather and frequent short trips can reduce fuel economy, since your engine doesn't operate efficiently until it is warmed up. In colder weather, it takes longer for your engine to warm, and on short trips, your vehicle operates a smaller percentage of time at the desired temperature. Note: Letting your car idle to warm-up doesn't help your fuel economy. It actually uses more fuel and creates more pollution."
+   ],
+   [
+    "p",
+    "Cargo or cargo racks on top of your vehicle (e.g., cargo boxes, canoes, etc.) increase aerodynamic drag and lower fuel economy. MPG tests do not account for this type of cargo."
+   ],
+   [
+    "p",
+    "Towing a trailer or carrying excessive weight decreases fuel economy. Vehicles are assumed to carry only three hundred pounds of passengers and cargo during testing."
+   ],
+   [
+    "p",
+    "Running electrical accessories (e.g., air conditioner) decreases fuel economy. Operating the air conditioner on \"Max\" can reduce MPG by roughly 5%–25% compared to not using it."
+   ],
+   [
+    "p",
+    "Driving on hilly or mountainous terrain or on unpaved roads can reduce fuel economy. The EPA test assumes vehicles operate on flat ground."
+   ],
+   [
+    "p",
+    "Using 4-wheel drive reduces fuel economy. Four-wheel drive vehicles are tested in 2-wheel drive. Engaging all four wheels makes the engine work harder and increases transfer case and differential losses."
+   ],
+   [
+    "h",
+    "Vehicle Maintenance"
+   ],
+   [
+    "p",
+    "A poorly tuned engine burns more fuel."
+   ],
+   [
+    "p",
+    "Improperly aligned or inflated tires can lower fuel economy by increasing rolling resistance."
+   ],
+   [
+    "p",
+    "Brake drag can make your engine work harder."
+   ],
+   [
+    "p",
+    "A dirty air filter can decrease the fuel economy of older cars with carbureted engines."
+   ],
+   [
+    "h",
+    "Fuel Variations"
+   ],
+   [
+    "p",
+    "Some fuels contain less energy than others."
+   ],
+   [
+    "p",
+    "Using oxygenated fuels or reformulated gasoline (RFG), for example, can cause a small decrease (1%–3%) in fuel economy."
+   ],
+   [
+    "p",
+    "Most of the gasoline now sold has a small amount of ethanol in it—up to 10% by volume depending upon the region. Using gasoline with 10% ethanol decreases fuel economy by 3%–4%."
+   ],
+   [
+    "p",
+    "The energy content of gasoline varies seasonally. Typical summer conventional gasoline contains about 1.7% more energy than typical winter conventional gasoline."
+   ],
+   [
+    "h",
+    "Vehicle Variations"
+   ],
+   [
+    "p",
+    "Small variations in the way vehicles are manufactured and assembled can cause MPG variations among vehicles of the same make and model. Usually, differences are small, but a few drivers will see a marked deviation from the EPA estimates."
+   ],
+   [
+    "h",
+    "Engine Break-in"
+   ],
+   [
+    "p",
+    "New vehicles will not obtain their optimal fuel economy until the engine has broken in. This may take 3–5 thousand miles."
+   ]
+  ]
+ }
+}

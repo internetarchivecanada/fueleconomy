@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Calculators — FuelEconomy.gov, Rebuilt</title>
+<meta name="description" content="Look up and compare the gas mileage of cars and trucks from model years 1984 to 2027, from the Wayback Machine’s copy of FuelEconomy.gov.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="calculators" data-root="">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap strip">A Wayback Machine Labs experiment: an independent archive copy, not the official U.S. government website.</div>
+<header class="mast"><div class="wrap">
+<a class="brand" href="index.html"><b>FuelEconomy.gov, Rebuilt</b><span>fuel economy information, saved by the Wayback Machine</span></a>
+<a class="ia" href="https://archive.org/"><img src="assets/internet-archive.png" alt="Internet Archive" width="46" height="46"></a>
+</div></header>
+<nav class="bar" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="find.html">Find a Car</a></li><li><a href="compare.html">Compare</a></li><li><a href="search.html">Power Search</a></li><li><a href="best.html">Best &amp; Worst</a></li><li><a href="calculators.html" aria-current=page>Calculators</a></li><li><a href="mympg.html">My MPG</a></li><li><a href="tips.html">Gas Mileage Tips</a></li><li><a href="electric.html">Hybrids &amp; Electrics</a></li><li><a href="guides.html">Guides</a></li><li><a href="about.html">About</a></li></ul></nav>
+<main id="main" class="wrap">
+<h1>Calculators</h1><noscript><p class="notice">This tool needs JavaScript. You can still browse <a href="find.html#years">every model year</a>.</p></noscript><section class="panel" aria-labelledby="trip-h"><h2 id="trip-h">Trip Calculator</h2><div class="in"><p>What will the fuel for a trip cost?</p><form id="trip"><div class="form"><div><label for="t-miles">Miles one way</label><input id="t-miles" name="miles" type="number" min="0" step="any" value="200" inputmode="decimal"></div><div><label for="t-mpg">Your MPG</label><input id="t-mpg" name="mpg" type="number" min="0" step="any" value="25" inputmode="decimal"></div><div><label for="t-price">Fuel price, $ per gallon</label><input id="t-price" name="price" type="number" min="0" step="any" value="" inputmode="decimal"></div><div><label><input type="checkbox" name="round">Round trip</label></div></div></form><p class="big" id="trip-out" role="status"></p></div></section><section class="panel" aria-labelledby="saver-h"><h2 id="saver-h">Fuel Savings Calculator</h2><div class="in"><p>What would a more efficient vehicle save?</p><form id="saver"><div class="form"><div><label for="v-a">First vehicle, MPG</label><input id="v-a" name="a" type="number" min="0" step="any" value="22" inputmode="decimal"></div><div><label for="v-b">Second vehicle, MPG</label><input id="v-b" name="b" type="number" min="0" step="any" value="35" inputmode="decimal"></div><div><label for="v-miles">Miles a year</label><input id="v-miles" name="miles" type="number" min="0" step="any" value="" inputmode="decimal"></div><div><label for="v-price">Fuel price, $ per gallon</label><input id="v-price" name="price" type="number" min="0" step="any" value="" inputmode="decimal"></div></div></form><p class="big" id="saver-out" role="status"></p></div></section><section class="panel" aria-labelledby="speed-h"><h2 id="speed-h">What Speeding Costs</h2><div class="in"><p>The site’s rule of thumb: each 5 mph you drive over 50 mph is like paying an additional $0.28 per gallon when gas is $4.00.</p><form id="speed"><div class="form"><div><label for="s-mph">Highway speed</label><select id="s-mph" name="mph"><option value="55">55 mph</option><option value="60">60 mph</option><option value="65">65 mph</option><option value="70">70 mph</option><option value="75">75 mph</option><option value="80">80 mph</option></select></div><div><label for="s-price">Fuel price, $ per gallon</label><input id="s-price" name="price" type="number" min="0" step="any" value="" inputmode="decimal"></div></div></form><p class="big" id="speed-out" role="status"></p></div></section>
+</main>
+<footer class="foot">
+<p>A Wayback Machine Labs experiment, Internet Archive. Not an official publication of the U.S. Department of Energy, the U.S. Environmental Protection Agency or the U.S. government.</p>
+<p>Feedback? <a href="mailto:info@archive.org?subject=FuelEconomy.gov%2C%20Rebuilt">Email us</a></p>
+<p>Last updated <time datetime="2026-12-28T14:12-08:00">December 28, 2026, 2:12 PM PST</time></p>
+</footer>
+</body>
+</html>
