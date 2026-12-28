@@ -102,8 +102,14 @@ NAV = [('index.html', 'Home'), ('find.html', 'Find a Car'), ('compare.html', 'Co
        ('tips.html', 'Gas Mileage Tips'), ('electric.html', 'Hybrids & Electrics'), ('guides.html', 'Guides'), ('about.html', 'About')]
 stamp_iso = now.strftime('%Y-%m-%dT%H:%M') + now.strftime('%z')[:-2] + ':' + now.strftime('%z')[-2:]
 stamp = f'<p>Last updated <time datetime="{stamp_iso}">{now.strftime("%B %-d, %Y, %-I:%M %p %Z")}</time></p>'
+# src/a11y.txt holds the date the accessibility checks last passed; delete it to take the statement down
 a11y = root / 'src' / 'a11y.txt'
-A11Y = f'<p>{h(a11y.read_text().strip())}</p>' if a11y.exists() else ''
+A11Y = STATEMENT = ''
+if a11y.exists():
+    checked = datetime.strptime(a11y.read_text().strip(), '%Y-%m-%d')
+    STATEMENT = ('Meets WCAG 2.2 Level AA accessibility (and WCAG 2.1 AA and 2.0 AA), checked '
+                 f'<time datetime="{checked:%Y-%m-%d}">{checked:%B %-d, %Y}</time> by automated tests and manual review.')
+    A11Y = f'<!-- explorer-checks:note -->\n<p class="explorer-checks-note">{STATEMENT}</p>\n<!-- /explorer-checks:note -->\n'
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; "
        "form-action 'self'; base-uri 'self'")
 written = []
@@ -133,6 +139,7 @@ def page(path, key, title, body, nav=None, desc=DESC):
 </div></header>
 <nav class="bar" aria-label="Main"><ul>{items}</ul></nav>
 <main id="main" class="wrap">
+<p id="status" class="sr" role="status"></p>
 {body}
 </main>
 <footer class="foot">
@@ -190,14 +197,14 @@ sub('find', 'find', f'''<h1>Find a Car</h1>
 <p>Choose a year, make and model to see its gas mileage and fuel cost.</p>
 <div id="picker"></div>{NOJS}
 <div id="settings"></div>
-<div id="results" aria-live="polite"></div>
+<div id="results"></div>
 <h2 id="years">Browse by model year</h2>{year_links}''')
 
 page('car.html', 'car', f'Vehicle — {TITLE}', f'<div id="settings"></div><div id="results"><h1>Vehicle</h1>{NOJS}</div>', nav='find.html')
 
 sub('compare', 'compare', f'''<h1>Compare Side-by-Side</h1>
 <p>Compare up to 4 vehicles.</p>
-<div id="settings"></div><div id="results" aria-live="polite">{NOJS}</div>
+<div id="settings"></div><div id="results">{NOJS}</div>
 <div id="add"><h2>Add a vehicle</h2><div id="picker"></div><div id="choices"></div></div>''')
 
 
@@ -223,14 +230,14 @@ sub('search', 'search', f'''<h1>Power Search</h1>
 {field("min", "At least (combined MPG)", '<input id="min" name="min" type="number" min="0">')}
 {field("sort", "Sort by", select("sort", "sort", opts([("mpg", "Highest MPG"), ("cost", "Lowest fuel cost"), ("new", "Newest"), ("name", "Name")])))}
 <div><button type="submit">Search</button></div></div></form>{NOJS}
-<div id="settings"></div><div id="results" aria-live="polite"></div>''')
+<div id="settings"></div><div id="results"></div>''')
 
 sub('best', 'best', f'''<h1>Best and Worst Fuel Economy</h1>
 <p>One entry per model, ranked by combined rating.</p>
 <form id="best"><div class="form">
 {field("year", "Model year", select("year", "year"))}{field("vclass", "Vehicle class", select("vclass", "vclass"))}
 <div><label><input type="checkbox" name="ev">Include all-electric vehicles</label></div></div></form>{NOJS}
-<div id="results" aria-live="polite"></div>
+<div id="results"></div>
 <p><a href="{wb("feg/best-worst.shtml")}">The original best and worst page in the Wayback Machine</a></p>''')
 
 
@@ -260,7 +267,7 @@ sub('mympg', 'mympg', f'''<h1>My MPG</h1>
 {field("miles", "Miles since last fill-up", '<input id="miles" name="miles" type="number" min="1" step="any" required>')}
 {field("gal", "Gallons added", '<input id="gal" name="gal" type="number" min="0.1" step="any" required>')}
 <div><button type="submit">Add fill-up</button></div></div></form>{NOJS}
-<div id="results" aria-live="polite"></div>''')
+<div id="results"></div>''')
 
 tips = json.loads((root / 'data' / 'tips.json').read_text())
 body = '<h1>Gas Mileage Tips</h1><p>Advice from the site, as the Wayback Machine saved it. Dollar figures are the site’s own and use the fuel prices it assumed then.</p><ul class="years">'
@@ -310,6 +317,11 @@ sub('electric', 'electric', f'''<h1>Hybrids &amp; Electrics</h1>
 {lst([(wb("feg/hybridtech.shtml"), "How hybrids work"), (wb("feg/phevtech.shtml"), "Plug-in hybrids"), (wb("feg/evtech.shtml"), "All-electric vehicles")])}''')
 
 guides = json.loads((root / 'data' / 'guides.json').read_text())
+for y, ts, u in guides:
+    # harvested from a Wayback Machine index search: stop rather than link to anything unexpected
+    if not (re.fullmatch(r'(19|20)\d\d', str(y)) and re.fullmatch(r'\d{14}', ts)
+            and re.fullmatch(rf'https?://(www\.)?fueleconomy\.gov(:80)?/feg/+pdfs/guides/FEG{y}\.pdf', u)):
+        raise SystemExit(f'data/guides.json: unexpected entry {y!r} {ts!r} {u!r}')
 sub('guides', 'guides', '<h1>Fuel Economy Guides</h1><p>The yearly printed guide, as PDF files saved by the Wayback Machine. Guides for 1978 to 1999 were not found.</p>'
     + lst([(f'https://web.archive.org/web/{ts}/{u}', f'{y} Fuel Economy Guide (PDF)' + (', preliminary' if y == 2027 else '')) for y, ts, u in reversed(guides)]))
 
@@ -333,6 +345,7 @@ sub('about', 'about', f'''<h1>About {TITLE}</h1>
 </ul>
 <h2>What is left out</h2>
 <p>Vehicle photos, safety ratings, owner-reported MPG, gas station prices, the Spanish pages and several of the site’s calculators. Links to saved originals may lead to pages whose interactive parts no longer work.</p>
+{f"<h2>Accessibility</h2><p>{STATEMENT}</p>" if STATEMENT else ""}
 <h2>How it was built</h2>
 <p>Plain HTML, CSS and JavaScript, generated by Python from the saved files. No tracking cookies; your fuel prices, compare list and fill-up log stay in your browser.</p>
 <p>This site was made by Claude, an AI model made by Anthropic, working in Claude Code at the direction of Mark Graham (Internet Archive). Mark Graham decided what it should be and what it should cover; Claude did the research and wrote the code.</p>

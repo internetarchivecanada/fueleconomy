@@ -19,6 +19,7 @@
 </div></header>
 <nav class="bar" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="find.html">Find a Car</a></li><li><a href="compare.html">Compare</a></li><li><a href="search.html">Power Search</a></li><li><a href="best.html">Best &amp; Worst</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="mympg.html" aria-current=page>My MPG</a></li><li><a href="tips.html">Gas Mileage Tips</a></li><li><a href="electric.html">Hybrids &amp; Electrics</a></li><li><a href="guides.html">Guides</a></li><li><a href="about.html">About</a></li></ul></nav>
 <main id="main" class="wrap">
+<p id="status" class="sr" role="status"></p>
 <h1>My MPG</h1>
 <p>Fill your tank, then at the next fill-up note the miles driven and the gallons it took. Your log stays in this browser and is not sent anywhere.</p>
 <form id="log"><div class="form">
@@ -26,12 +27,15 @@
 <div><label for="miles">Miles since last fill-up</label><input id="miles" name="miles" type="number" min="1" step="any" required></div>
 <div><label for="gal">Gallons added</label><input id="gal" name="gal" type="number" min="0.1" step="any" required></div>
 <div><button type="submit">Add fill-up</button></div></div></form><noscript><p class="notice">This tool needs JavaScript. You can still browse <a href="find.html#years">every model year</a>.</p></noscript>
-<div id="results" aria-live="polite"></div>
+<div id="results"></div>
 </main>
 <footer class="foot">
 <p>A Wayback Machine Labs experiment, Internet Archive. Not an official publication of the U.S. Department of Energy, the U.S. Environmental Protection Agency or the U.S. government.</p>
 <p>Feedback? <a href="mailto:info@archive.org?subject=FuelEconomy.gov%2C%20Rebuilt">Email us</a></p>
-<p>Last updated <time datetime="2026-12-28T14:12-08:00">December 28, 2026, 2:12 PM PST</time></p>
+<!-- explorer-checks:note -->
+<p class="explorer-checks-note">Meets WCAG 2.2 Level AA accessibility (and WCAG 2.1 AA and 2.0 AA), checked <time datetime="2026-12-28">December 28, 2026</time> by automated tests and manual review.</p>
+<!-- /explorer-checks:note -->
+<p>Last updated <time datetime="2026-12-28T14:38-08:00">December 28, 2026, 2:38 PM PST</time></p>
 </footer>
 </body>
 </html>
