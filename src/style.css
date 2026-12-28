@@ -81,3 +81,4 @@ td.n,th.n{text-align:right;white-space:nowrap}
 @media(max-width:860px){.cols{grid-template-columns:1fr 1fr}.vehicle{grid-template-columns:1fr}}
 @media(max-width:560px){html{scroll-padding-bottom:170px}.cols,.pair{grid-template-columns:1fr}.brand b{font-size:24px}.brand span{font-size:12px}.ia img{height:34px}.hero{padding:12px}.cols img{display:none}}
 [hidden]{display:none!important}
+.explorer-checks-note{font-size:clamp(0.8333rem,0.875em,1rem)}
