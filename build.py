@@ -310,6 +310,11 @@ sub('electric', 'electric', f'''<h1>Hybrids &amp; Electrics</h1>
 {lst([(wb("feg/hybridtech.shtml"), "How hybrids work"), (wb("feg/phevtech.shtml"), "Plug-in hybrids"), (wb("feg/evtech.shtml"), "All-electric vehicles")])}''')
 
 guides = json.loads((root / 'data' / 'guides.json').read_text())
+for y, ts, u in guides:
+    # harvested from a Wayback Machine index search: stop rather than link to anything unexpected
+    if not (re.fullmatch(r'(19|20)\d\d', str(y)) and re.fullmatch(r'\d{14}', ts)
+            and re.fullmatch(rf'https?://(www\.)?fueleconomy\.gov(:80)?/feg/+pdfs/guides/FEG{y}\.pdf', u)):
+        raise SystemExit(f'data/guides.json: unexpected entry {y!r} {ts!r} {u!r}')
 sub('guides', 'guides', '<h1>Fuel Economy Guides</h1><p>The yearly printed guide, as PDF files saved by the Wayback Machine. Guides for 1978 to 1999 were not found.</p>'
     + lst([(f'https://web.archive.org/web/{ts}/{u}', f'{y} Fuel Economy Guide (PDF)' + (', preliminary' if y == 2027 else '')) for y, ts, u in reversed(guides)]))
 
