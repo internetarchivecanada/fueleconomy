@@ -1,11 +1,11 @@
 # Security and accessibility checks
 
-**Status: passing.** All three checks passed on 2026-12-28 at commit `41da2fee6d`. Nothing is open. Advisory items below are optional.
+**Status: passing.** All three checks passed on 2026-12-28 at commit `8b475e5792`. Nothing is open. Advisory items below are optional.
 
 | | |
 |---|---|
 | Explorer | https://github.com/internetarchivecanada/fueleconomy |
-| Commit | `41da2fee6d` on `explorer-checks` |
+| Commit | `8b475e5792` on `allow-matomo` |
 | Date | 2026-12-28 |
 | Pages checked | `public/index.html`, `public/find.html?year=2026&make=Toyota&model=Prius`, `public/car.html?y=2026&id=50000`, `public/compare.html?v=2026-50000,2025-48000`, `public/search.html`, `public/best.html`, `public/calculators.html`, `public/mympg.html`, `public/tips.html`, `public/electric.html`, `public/guides.html`, `public/about.html`, `public/years/1984.html` |
 | Served from | repository root, served locally |
@@ -26,7 +26,7 @@
 
 ## Standards met
 
-Checked December 28, 2026 at commit `41da2fee6d`, on the pages listed above:
+Checked December 28, 2026 at commit `8b475e5792`, on the pages listed above:
 
 - **WCAG 2.2 Level AA**: every Level A and AA success criterion, by automated tests and a manual review of each criterion (checklists under each check below).
 - **WCAG 2.1 Level AA** and **WCAG 2.0 Level AA**, which WCAG 2.2 includes. 4.1.1 Parsing, dropped from 2.2 but still in 2.0 and 2.1, is covered by the code validity check (no HTML parse errors, no duplicate ids).
@@ -57,7 +57,7 @@ No open items.
 | No mixed content | pass | Every resource is served from the explorer itself over https. |
 | Dependencies are pinned and maintained | n/a | Python standard library only; no requirements or workflows. |
 | Dependencies have no known vulnerabilities | n/a | No dependencies. |
-| Third parties a visitor's browser contacts | pass | None found in the repository pages; the live studio adds its own analytics script on the same host. |
+| Third parties a visitor's browser contacts | pass | The studio adds its own analytics script and a cookieless Matomo tag, which loads matomo.js from apollo.archive.org (Internet Archive); the page policy allows only that script and matomo.php. |
 | What Pages publishes | n/a | No GitHub Pages; the studio serves public/. |
 | Server input is validated | n/a | Static files only; no server code. |
 | Response headers reflect no CR or LF | n/a | Static files only; no server code. |
@@ -187,4 +187,4 @@ Optional. These items never block a pass.
 | `A-d32877` | accessibility | All page content should be contained by landmarks | `/public/about.html region` |  | Ensure all page content is contained by landmarks See https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI |
 | `A-1b16a8` | accessibility | All page content should be contained by landmarks | `/public/years/1984.html region` |  | Ensure all page content is contained by landmarks See https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI |
 
-<!-- explorer-checks:state {"passing": true, "date": "2026-12-28", "commit": "41da2fee6d394f43e1c57ce68b8cbdf372f96568", "open": [], "titles": {}} -->
+<!-- explorer-checks:state {"passing": true, "date": "2026-12-28", "commit": "8b475e57929cb05e918e606a21a5e244b1d64d67", "open": [], "titles": {}} -->

@@ -4,7 +4,7 @@
 |---|---|
 | Live | https://wayback-labs.sf.archive.org/fueleconomy/ |
 | Repository | https://github.com/internetarchivecanada/fueleconomy |
-| Commit checked | `41da2fe` (with the fixes and accessibility statement; not yet pushed or deployed) |
+| Commit checked | `8b475e5` (adds the Matomo allowance; not yet deployed) |
 | Date | December 28, 2026 |
 | Checker | explorer-checks 2026.11.30.1, axe-core 4.14.1 |
 | Pages | 13 views (listed in security-accessibility-checks.md) |
@@ -32,7 +32,7 @@
 | Silent or oversized announcements | Accessibility, 4.1.3 |
 | Harvested guide links not checked at build time | Security, A08:2025, ASVS V2 |
 
-The live site still runs commit `463339f`, which has these problems, until the branch is merged and deployed.
+Those fixes were merged and deployed on December 28, 2026.
 
 ## Looked at, not failing
 
