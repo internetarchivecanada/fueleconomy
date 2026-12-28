@@ -133,6 +133,7 @@ def page(path, key, title, body, nav=None, desc=DESC):
 </div></header>
 <nav class="bar" aria-label="Main"><ul>{items}</ul></nav>
 <main id="main" class="wrap">
+<p id="status" class="sr" role="status"></p>
 {body}
 </main>
 <footer class="foot">
@@ -190,14 +191,14 @@ sub('find', 'find', f'''<h1>Find a Car</h1>
 <p>Choose a year, make and model to see its gas mileage and fuel cost.</p>
 <div id="picker"></div>{NOJS}
 <div id="settings"></div>
-<div id="results" aria-live="polite"></div>
+<div id="results"></div>
 <h2 id="years">Browse by model year</h2>{year_links}''')
 
 page('car.html', 'car', f'Vehicle — {TITLE}', f'<div id="settings"></div><div id="results"><h1>Vehicle</h1>{NOJS}</div>', nav='find.html')
 
 sub('compare', 'compare', f'''<h1>Compare Side-by-Side</h1>
 <p>Compare up to 4 vehicles.</p>
-<div id="settings"></div><div id="results" aria-live="polite">{NOJS}</div>
+<div id="settings"></div><div id="results">{NOJS}</div>
 <div id="add"><h2>Add a vehicle</h2><div id="picker"></div><div id="choices"></div></div>''')
 
 
@@ -223,14 +224,14 @@ sub('search', 'search', f'''<h1>Power Search</h1>
 {field("min", "At least (combined MPG)", '<input id="min" name="min" type="number" min="0">')}
 {field("sort", "Sort by", select("sort", "sort", opts([("mpg", "Highest MPG"), ("cost", "Lowest fuel cost"), ("new", "Newest"), ("name", "Name")])))}
 <div><button type="submit">Search</button></div></div></form>{NOJS}
-<div id="settings"></div><div id="results" aria-live="polite"></div>''')
+<div id="settings"></div><div id="results"></div>''')
 
 sub('best', 'best', f'''<h1>Best and Worst Fuel Economy</h1>
 <p>One entry per model, ranked by combined rating.</p>
 <form id="best"><div class="form">
 {field("year", "Model year", select("year", "year"))}{field("vclass", "Vehicle class", select("vclass", "vclass"))}
 <div><label><input type="checkbox" name="ev">Include all-electric vehicles</label></div></div></form>{NOJS}
-<div id="results" aria-live="polite"></div>
+<div id="results"></div>
 <p><a href="{wb("feg/best-worst.shtml")}">The original best and worst page in the Wayback Machine</a></p>''')
 
 
@@ -260,7 +261,7 @@ sub('mympg', 'mympg', f'''<h1>My MPG</h1>
 {field("miles", "Miles since last fill-up", '<input id="miles" name="miles" type="number" min="1" step="any" required>')}
 {field("gal", "Gallons added", '<input id="gal" name="gal" type="number" min="0.1" step="any" required>')}
 <div><button type="submit">Add fill-up</button></div></div></form>{NOJS}
-<div id="results" aria-live="polite"></div>''')
+<div id="results"></div>''')
 
 tips = json.loads((root / 'data' / 'tips.json').read_text())
 body = '<h1>Gas Mileage Tips</h1><p>Advice from the site, as the Wayback Machine saved it. Dollar figures are the site’s own and use the fuel prices it assumed then.</p><ul class="years">'

@@ -19,6 +19,7 @@
 </div></header>
 <nav class="bar" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="find.html">Find a Car</a></li><li><a href="compare.html">Compare</a></li><li><a href="search.html" aria-current=page>Power Search</a></li><li><a href="best.html">Best &amp; Worst</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="mympg.html">My MPG</a></li><li><a href="tips.html">Gas Mileage Tips</a></li><li><a href="electric.html">Hybrids &amp; Electrics</a></li><li><a href="guides.html">Guides</a></li><li><a href="about.html">About</a></li></ul></nav>
 <main id="main" class="wrap">
+<p id="status" class="sr" role="status"></p>
 <h1>Power Search</h1>
 <form id="search"><div class="form">
 <div><label for="q">Words in make or model</label><input id="q" name="q" type="search"></div>
@@ -29,7 +30,7 @@
 <div><label for="min">At least (combined MPG)</label><input id="min" name="min" type="number" min="0"></div>
 <div><label for="sort">Sort by</label><select id="sort" name="sort"><option value="mpg">Highest MPG</option><option value="cost">Lowest fuel cost</option><option value="new">Newest</option><option value="name">Name</option></select></div>
 <div><button type="submit">Search</button></div></div></form><noscript><p class="notice">This tool needs JavaScript. You can still browse <a href="find.html#years">every model year</a>.</p></noscript>
-<div id="settings"></div><div id="results" aria-live="polite"></div>
+<div id="settings"></div><div id="results"></div>
 </main>
 <footer class="foot">
 <p>A Wayback Machine Labs experiment, Internet Archive. Not an official publication of the U.S. Department of Energy, the U.S. Environmental Protection Agency or the U.S. government.</p>

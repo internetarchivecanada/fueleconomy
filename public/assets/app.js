@@ -25,6 +25,12 @@ function store(key, val) {
   return val;
 }
 
+function announce(message) {
+  const s = $('#status');
+  s.textContent = '';
+  setTimeout(() => { s.textContent = message; }, 100);
+}
+
 let META;
 const cache = {};
 async function getJSON(path) {
@@ -107,22 +113,26 @@ function toggleCompare(c, btn) {
   const k = key(c);
   if (list.includes(k)) list = list.filter(x => x !== k);
   else if (list.length < 4) list.push(k);
-  else { tray('You can compare up to 4 vehicles. Remove one first.'); return; }
+  else { tray('You can compare up to 4 vehicles. Remove one first.'); announce('You can compare up to 4 vehicles. Remove one first.'); return; }
   store('fe-compare', list);
-  btn.textContent = list.includes(k) ? 'Remove from compare' : 'Add to compare';
-  btn.setAttribute('aria-pressed', list.includes(k));
+  labelCompare(c, btn);
   tray();
+  announce(`${list.length} of 4 vehicles picked`);
+}
+function labelCompare(c, btn) {
+  const text = picked().includes(key(c)) ? 'Remove from compare' : 'Add to compare';
+  btn.textContent = text;
+  btn.setAttribute('aria-label', `${text}: ${name(c)}, ${spec(c)}`);
 }
 function compareButton(c) {
-  const on = picked().includes(key(c));
-  const b = el('button', { type: 'button', class: 'alt', 'aria-pressed': String(on), 'aria-label': (on ? 'Remove from compare: ' : 'Add to compare: ') + name(c) + ', ' + spec(c) },
-    on ? 'Remove from compare' : 'Add to compare');
-  b.addEventListener('click', () => { b.removeAttribute('aria-label'); toggleCompare(c, b); });
+  const b = el('button', { type: 'button', class: 'alt' });
+  labelCompare(c, b);
+  b.addEventListener('click', () => toggleCompare(c, b));
   return b;
 }
 function tray(message) {
   let t = $('.tray');
-  if (!t) { t = el('div', { class: 'tray', role: 'status' }); $('main').after(t); }
+  if (!t) { t = el('div', { class: 'tray' }); $('main').after(t); }
   const list = picked();
   t.hidden = !list.length || page === 'compare';
   t.replaceChildren(el('span', null, message || `${list.length} of 4 vehicles picked`),
@@ -214,11 +224,12 @@ const pages = {
       const s = settings();
       out.replaceChildren(...(current.length ? [el('h2', null, `${name(current[0])}: ${current.length} version${current.length > 1 ? 's' : ''}`), ...current.map(c => card(c, s))] : []));
     };
-    $('#settings').append(settingsPanel(draw));
+    $('#settings').append(settingsPanel(() => { draw(); announce('Fuel costs updated'); }));
     picker($('#picker'), (vs, sel) => {
       current = vs;
       history.replaceState(null, '', '?' + new URLSearchParams({ year: sel.y.value, make: sel.mk.value, model: sel.md.value }));
       draw();
+      announce(`${vs.length} version${vs.length === 1 ? '' : 's'} shown`);
     }, 'f', { y: qs.get('year'), mk: qs.get('make'), md: qs.get('model') });
   },
 
@@ -248,7 +259,7 @@ const pages = {
         el('p', null, el('a', { href: `https://web.archive.org/web/${META.stamp}/https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=${c.id}` }, 'Look for the original page in the Wayback Machine'),
           ' · ', el('a', { href: `years/${c.year}.html` }, `All ${c.year} vehicles`)));
     };
-    $('#settings').append(settingsPanel(draw));
+    $('#settings').append(settingsPanel(() => { draw(); announce(`Fuel costs updated. Annual fuel cost ${money(annualCost(c))}`); }));
     draw();
   },
 
@@ -293,11 +304,11 @@ const pages = {
           row('Range, miles', c => c.range || null, 'max'),
           row('Fuel', c => c.fuel), row('Class', c => c.vclass), row('Engine and drive', spec)))));
     };
-    $('#settings').append(settingsPanel(draw));
+    $('#settings').append(settingsPanel(() => { draw(); announce('Comparison updated'); }));
     draw();
     if (cars.length < 4) {
       picker($('#picker'), vs => {
-        if (vs.length === 1) { setList([...keys, key(vs[0])]); return; }
+        announce(`${vs.length} version${vs.length === 1 ? '' : 's'} listed below, each with an Add button`);
         $('#choices').replaceChildren(el('p', null, 'Pick a version to add:'), ...vs.map(c => el('p', null,
           el('button', { type: 'button', class: 'alt', onclick: () => setList([...keys, key(c)]) }, 'Add ' + spec(c)))));
       }, 'c');
@@ -320,7 +331,13 @@ const pages = {
       out.replaceChildren(
         el('h2', null, `${fmt(found.length)} vehicle version${found.length === 1 ? '' : 's'} found`),
         ...found.slice(0, shown).map(c => card(c, s)));
-      if (found.length > shown) out.append(el('button', { type: 'button', onclick: () => { shown += 50; draw(); } }, 'Show 50 more'));
+      if (found.length > shown) out.append(el('button', { type: 'button', onclick: () => {
+        const first = shown;
+        shown += 50;
+        draw();
+        out.querySelectorAll('.vehicle h3 a')[first].focus();
+        announce(`${Math.min(shown, found.length)} of ${fmt(found.length)} shown`);
+      } }, 'Show 50 more'));
     };
     const run = async push => {
       let a = +f.from.value || META.current, b = +f.to.value || a;
@@ -338,12 +355,13 @@ const pages = {
         new: (x, y) => y.year - x.year || name(x).localeCompare(name(y)), name: (x, y) => name(x).localeCompare(name(y)) }[f.sort.value];
       found.sort(by);
       shown = 50;
+      announce(`${fmt(found.length)} vehicle versions found`);
       if (push) history.pushState(null, '', '?' + new URLSearchParams([...new FormData(f)].filter(([, v]) => v)));
       draw();
     };
     f.addEventListener('submit', e => { e.preventDefault(); run(true); });
     addEventListener('popstate', () => location.reload());
-    $('#settings').append(settingsPanel(() => run(false)));
+    $('#settings').append(settingsPanel(async () => { await run(false); announce('Fuel costs updated'); }));
     run(false);
   },
 
@@ -368,6 +386,7 @@ const pages = {
       $('#results').replaceChildren(el('div', { class: 'pair' },
         list(`Best fuel economy, ${f.year.value}`, [...rows].sort((a, b) => b.comb - a.comb)),
         list(`Worst fuel economy, ${f.year.value}`, [...rows].sort((a, b) => a.comb - b.comb))));
+      announce(`Best and worst lists shown for ${f.year.value}`);
     };
     f.addEventListener('submit', e => e.preventDefault());
     f.addEventListener('change', () => {
@@ -416,7 +435,12 @@ const pages = {
         el('div', { class: 'scroll' }, el('table', null, el('caption', null, 'Your fill-ups'),
           el('thead', null, el('tr', null, ['Date', 'Miles', 'Gallons', 'MPG', 'Remove'].map(h => el('th', { scope: 'col' }, h)))),
           el('tbody', null, rows.map((r, i) => el('tr', null, el('td', null, r.date), el('td', null, fmt(r.miles)), el('td', null, r.gal.toFixed(2)), el('td', null, (r.miles / r.gal).toFixed(1)),
-            el('td', null, el('button', { type: 'button', class: 'alt', 'aria-label': `Remove fill-up of ${r.date}`, onclick: () => { rows.splice(i, 1); store('fe-mympg', rows); draw(); } }, '×'))))))))
+            el('td', null, el('button', { type: 'button', class: 'alt', 'aria-label': `Remove fill-up of ${r.date}`, onclick: () => {
+              rows.splice(i, 1); store('fe-mympg', rows); draw();
+              const left = document.querySelectorAll('#results tbody button');
+              (left[Math.min(i, left.length - 1)] || f.date).focus();
+              announce(`Fill-up removed. ${rows.length} left`);
+            } }, '×'))))))))
         : el('p', null, 'No fill-ups yet.'));
     };
     f.addEventListener('submit', e => {
@@ -428,6 +452,7 @@ const pages = {
       if (!store('fe-mympg', rows)) { $('#results').textContent = 'This browser will not let the page save your log.'; return; }
       f.miles.value = f.gal.value = '';
       draw();
+      announce(`Fill-up added: ${(miles / gal).toFixed(1)} MPG`);
     });
     draw();
   },
