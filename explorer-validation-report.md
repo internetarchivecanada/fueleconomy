@@ -4,7 +4,7 @@
 |---|---|
 | Live | https://wayback-labs.sf.archive.org/fueleconomy/ |
 | Repository | https://github.com/internetarchivecanada/fueleconomy |
-| Commit checked | `36081f8` (with the fixes; not yet pushed or deployed) |
+| Commit checked | `41da2fe` (with the fixes and accessibility statement; not yet pushed or deployed) |
 | Date | December 28, 2026 |
 | Checker | explorer-checks 2026.11.30.1, axe-core 4.14.1 |
 | Pages | 13 views (listed in security-accessibility-checks.md) |

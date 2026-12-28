@@ -1,11 +1,11 @@
 # Security and accessibility checks
 
-**Status: passing.** All three checks passed on 2026-12-28 at commit `36081f822b`. Nothing is open. Advisory items below are optional.
+**Status: passing.** All three checks passed on 2026-12-28 at commit `41da2fee6d`. Nothing is open. Advisory items below are optional.
 
 | | |
 |---|---|
 | Explorer | https://github.com/internetarchivecanada/fueleconomy |
-| Commit | `36081f822b` on `explorer-checks` |
+| Commit | `41da2fee6d` on `explorer-checks` |
 | Date | 2026-12-28 |
 | Pages checked | `public/index.html`, `public/find.html?year=2026&make=Toyota&model=Prius`, `public/car.html?y=2026&id=50000`, `public/compare.html?v=2026-50000,2025-48000`, `public/search.html`, `public/best.html`, `public/calculators.html`, `public/mympg.html`, `public/tips.html`, `public/electric.html`, `public/guides.html`, `public/about.html`, `public/years/1984.html` |
 | Served from | repository root, served locally |
@@ -26,7 +26,7 @@
 
 ## Standards met
 
-Checked December 28, 2026 at commit `36081f822b`, on the pages listed above:
+Checked December 28, 2026 at commit `41da2fee6d`, on the pages listed above:
 
 - **WCAG 2.2 Level AA**: every Level A and AA success criterion, by automated tests and a manual review of each criterion (checklists under each check below).
 - **WCAG 2.1 Level AA** and **WCAG 2.0 Level AA**, which WCAG 2.2 includes. 4.1.1 Parsing, dropped from 2.2 but still in 2.0 and 2.1, is covered by the code validity check (no HTML parse errors, no duplicate ids).
@@ -159,33 +159,6 @@ No open items.
 
 </details>
 
-## Fixed since the last run
-
-- `A-0ca2d1` Links must be distinguishable without relying on color
-- `A-0e45a9` All touch targets must be 24px large, or leave sufficient space
-- `A-15d5a2` Saving your fuel numbers is silent on a vehicle page, and results lists are announced in full elsewhere
-- `A-165121` The orange focus outline is too faint
-- `A-1a2b78` All touch targets must be 24px large, or leave sufficient space
-- `A-203283` Links must be distinguishable without relying on color
-- `A-2234c3` Links must be distinguishable without relying on color
-- `A-2ff3e4` Choosing a model on the Compare page reloads the page by itself
-- `A-3705d2` All touch targets must be 24px large, or leave sufficient space
-- `A-5400a6` The sticky compare bar hides focused controls
-- `A-54402f` Links must be distinguishable without relying on color
-- `A-5a8b38` Links must be distinguishable without relying on color
-- `A-6aa2a5` All touch targets must be 24px large, or leave sufficient space
-- `A-6fe8c0` Links must be distinguishable without relying on color
-- `A-81408e` Links must be distinguishable without relying on color
-- `A-a6b7df` Links must be distinguishable without relying on color
-- `A-ae04ae` "Add to compare" buttons say both a new label and "pressed", and lose the vehicle name after a click
-- `A-b10bb2` Links must be distinguishable without relying on color
-- `A-b28a85` Links must be distinguishable without relying on color
-- `A-bb87f3` Links must be distinguishable without relying on color
-- `A-d7730b` Links must be distinguishable without relying on color
-- `A-e0d7a4` Links must be distinguishable without relying on color
-- `A-f77be8` Keyboard focus jumps to the top after "Show 50 more" and after removing a fill-up
-- `S-5a73f4` The build does not check the guide links it harvested
-
 ## Advisory (21)
 
 Optional. These items never block a pass.
@@ -214,4 +187,4 @@ Optional. These items never block a pass.
 | `A-d32877` | accessibility | All page content should be contained by landmarks | `/public/about.html region` |  | Ensure all page content is contained by landmarks See https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI |
 | `A-1b16a8` | accessibility | All page content should be contained by landmarks | `/public/years/1984.html region` |  | Ensure all page content is contained by landmarks See https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI |
 
-<!-- explorer-checks:state {"passing": true, "date": "2026-12-28", "commit": "36081f822bed65afe6cc2dca6afd43b1d08f1d6a", "open": [], "titles": {}} -->
+<!-- explorer-checks:state {"passing": true, "date": "2026-12-28", "commit": "41da2fee6d394f43e1c57ce68b8cbdf372f96568", "open": [], "titles": {}} -->
