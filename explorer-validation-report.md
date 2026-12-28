@@ -4,33 +4,35 @@
 |---|---|
 | Live | https://wayback-labs.sf.archive.org/fueleconomy/ |
 | Repository | https://github.com/internetarchivecanada/fueleconomy |
-| Commit checked | `463339f` |
+| Commit checked | `36081f8` (with the fixes; not yet pushed or deployed) |
 | Date | December 28, 2026 |
 | Checker | explorer-checks 2026.11.30.1, axe-core 4.14.1 |
 | Pages | 13 views (listed in security-accessibility-checks.md) |
 
 ## Summary
 
-| Category | Must fix | Issues filed |
-|---|---:|---|
-| Accessibility | 23 findings, from 9 causes | none |
-| Security | 1 | none |
-| Code validity | 0 | none |
-| Best practices: missing element | not checked (design checker not run) | none |
+| Category | Must fix | Fixed this run | Issues filed |
+|---|---:|---:|---|
+| Accessibility | 0 | 23 findings, from 9 causes | none |
+| Security | 0 | 1 | none |
+| Code validity | 0 | 0 | none |
+| Best practices: missing element | not checked (design checker not run) | | none |
 
-## Findings
+## Findings, all fixed on the `explorer-checks` branch
 
-| What | Category | Where | Issue |
-|---|---|---|---|
-| The footer "Email us" link is not underlined, so only color marks it (13 views) | Accessibility, 1.4.1 | src/style.css `.foot a` | not filed |
-| Links too small to tap comfortably (compare, best, guides, year pages) | Accessibility, 2.5.8 | src/style.css | not filed |
-| Choosing a model on Compare reloads the page by itself | Accessibility, 3.2.2 | src/app.js compare() | not filed |
-| Focus jumps to the top after "Show 50 more" and after removing a fill-up | Accessibility, 2.4.3 | src/app.js | not filed |
-| The sticky compare bar hides focused controls | Accessibility, 2.4.11 | src/style.css `.tray` | not filed |
-| Orange focus outline is under 3:1 | Accessibility, 1.4.11 | src/style.css | not filed |
-| Compare buttons announce "pressed" with a changing label, and lose the vehicle name | Accessibility, 4.1.2 | src/app.js | not filed |
-| Cost updates are silent on vehicle pages; whole result lists are announced elsewhere | Accessibility, 4.1.3 | src/app.js, build.py | not filed |
-| Harvested guide links are not validated at build time | Security, A08:2025, ASVS V2 | build.py | not filed |
+| What was wrong | Category |
+|---|---|
+| Footer "Email us" link marked only by color | Accessibility, 1.4.1 |
+| Links too small to tap comfortably | Accessibility, 2.5.8 |
+| Choosing a model on Compare reloaded the page | Accessibility, 3.2.2 |
+| Focus jumped to the top after "Show 50 more" and removing a fill-up | Accessibility, 2.4.3 |
+| Compare bar hid focused controls | Accessibility, 2.4.11 |
+| Focus outline under 3:1 | Accessibility, 1.4.11 |
+| Confusing compare button names | Accessibility, 4.1.2 |
+| Silent or oversized announcements | Accessibility, 4.1.3 |
+| Harvested guide links not checked at build time | Security, A08:2025, ASVS V2 |
+
+The live site still runs commit `463339f`, which has these problems, until the branch is merged and deployed.
 
 ## Looked at, not failing
 
