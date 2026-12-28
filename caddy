@@ -1,0 +1,5 @@
+redir /fueleconomy /fueleconomy/
+handle_path /fueleconomy/* {
+	root * /opt/services/fueleconomy/public
+	file_server
+}
